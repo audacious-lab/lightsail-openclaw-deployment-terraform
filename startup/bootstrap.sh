@@ -3,9 +3,8 @@ set -eu
 
 # ── SSM agent ────────────────────────────────────────────────────────────────
 # We need the SSM agent for accessing Lightsail instances
-if ! snap services amazon-ssm-agent | grep -q 'active'; then
-  snap stop amazon-ssm-agent || true
-fi
+snap stop amazon-ssm-agent || true
+rm -f /var/snap/amazon-ssm-agent/current/registration
 /snap/amazon-ssm-agent/current/amazon-ssm-agent -register -y \
   -id "${ssm_activation_id}" \
   -code "${ssm_activation_code}" \
