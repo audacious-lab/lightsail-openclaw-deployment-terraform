@@ -1,0 +1,5 @@
+terraform.tfvars
+.terraform*
+startup/bootstrap_ubuntu.sh
+*.backup
+*.tfstate
